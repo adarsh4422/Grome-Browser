@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grome Browser</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- ═══════ TITLE BAR ═══════ -->
+    <header id="title-bar">
+      <div id="title-bar-left">
+        <img src="assets/icon.png" id="app-icon" alt="Grome" width="18" height="18" />
+        <span id="app-title">Grome</span>
+      </div>
+      <div id="window-controls">
+        <button class="window-control-btn" id="minimize-btn" title="Minimize">
+          <svg width="10" height="1" viewBox="0 0 10 1">
+            <rect width="10" height="1" fill="currentColor"/>
+          </svg>
+        </button>
+        <button class="window-control-btn" id="maximize-btn" title="Maximize">
+          <svg width="10" height="10" viewBox="0 0 10 10">
+            <path d="M0 0v10h10V0H0zm1 1h8v8H1V1z" fill="currentColor"/>
+          </svg>
+        </button>
+        <button class="window-control-btn close" id="close-btn" title="Close">
+          <svg width="10" height="10" viewBox="0 0 10 10">
+            <path d="M1.7.3.3 1.7 3.6 5 .3 8.3l1.4 1.4L5 6.4l3.3 3.3 1.4-1.4L6.4 5l3.3-3.3L8.3.3 5 3.6 1.7.3z" fill="currentColor"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ═══════ TAB BAR ═══════ -->
+    <div id="tab-bar-container">
+      <div id="tab-bar"></div>
+      <button id="new-tab-btn" title="New Tab (Ctrl+T)">
+        <svg width="12" height="12" viewBox="0 0 12 12">
+          <path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- ═══════ NAVIGATION TOOLBAR ═══════ -->
+    <nav id="toolbar">
+      <div id="nav-buttons">
+        <button class="nav-btn" id="back-btn" title="Back (Alt+←)" disabled>
+          <svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="nav-btn" id="forward-btn" title="Forward (Alt+→)" disabled>
+          <svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="nav-btn" id="reload-btn" title="Reload (F5)">
+          <svg viewBox="0 0 16 16"><path d="M13.5 8A5.5 5.5 0 1 1 12 4.1M11.5 1.5V5H15" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="nav-btn" id="home-btn" title="Home">
+          <svg viewBox="0 0 16 16"><path d="M2.5 8.5l5.5-6 5.5 6" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 7.5V14h3v-3.5h2V14h3V7.5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+      <div id="url-bar-container">
+        <div id="url-bar-icon">
+          <svg viewBox="0 0 16 16" width="14" height="14">
+            <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.2" fill="none"/>
+            <ellipse cx="8" cy="8" rx="2.8" ry="6" stroke="currentColor" stroke-width="1.1" fill="none"/>
+            <line x1="2" y1="8" x2="14" y2="8" stroke="currentColor" stroke-width="1"/>
+            <line x1="3.2" y1="5" x2="12.8" y2="5" stroke="currentColor" stroke-width="0.8"/>
+            <line x1="3.2" y1="11" x2="12.8" y2="11" stroke="currentColor" stroke-width="0.8"/>
+          </svg>
+        </div>
+        <input
+          type="text"
+          id="url-input"
+          placeholder="Search Google or enter URL"
+          spellcheck="false"
+          autocomplete="off"
+        />
+      </div>
+    </nav>
+
+    <!-- ═══════ LOADING BAR ═══════ -->
+    <div id="loading-bar-container">
+      <div id="loading-bar"></div>
+    </div>
+
+    <!-- ═══════ WEBVIEW CONTENT AREA ═══════ -->
+    <main id="webview-container"></main>
+
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
